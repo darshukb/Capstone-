@@ -27,10 +27,9 @@ export function RealtimeProvider({ children }) {
     let isMounted = true;
 
     const connect = () => {
-      const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
-      const host = window.location.host;
-      const wsUrl = `${protocol}://${host}/ws/live`;
-
+      const apiBase = import.meta.env.VITE_API_URL || window.location.origin;
+       const wsBase = apiBase.replace(/^http/, 'ws').replace(/\/$/, '');
+       const wsUrl = `${wsBase}/ws/live`;
       try {
         const ws = new WebSocket(wsUrl);
         wsRef.current = ws;
